@@ -1,7 +1,4 @@
-#include "uincampus/calculs.hpp"
-#include "uincampus/regles.hpp"
-#include "uincampus/saisie.hpp"
-#include "uincampus/version.hpp"
+#include "uincampus/uincampus.hpp"
 #include <cstdlib>
 #include <format>
 #include <print>
@@ -14,7 +11,7 @@ enum class Suite { Continuer, Terminer, Erreur };
 void afficherAide()
 {
     std::println("Usage : uin-campus [--version] [--aide]");
-    std::println(" --version affiche la version");
+    std::println(" --version affiche la version et les informations de construction");
     std::println(" --aide affiche cette aide");
 }
 [[nodiscard]] Suite traiterOptions(std::span<char*> arguments)
