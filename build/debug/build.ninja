@@ -125,8 +125,6 @@ build src/CMakeFiles/uincampus_core.dir/version.cpp.o: CXX_COMPILER__uincampus_c
   INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
-  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
-  TARGET_PDB = src/libuincampus_core.pdb
 
 build src/CMakeFiles/uincampus_core.dir/regles.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/ma/uin-campus/src/regles.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/regles.cpp.o.d
@@ -134,8 +132,6 @@ build src/CMakeFiles/uincampus_core.dir/regles.cpp.o: CXX_COMPILER__uincampus_co
   INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
-  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
-  TARGET_PDB = src/libuincampus_core.pdb
 
 build src/CMakeFiles/uincampus_core.dir/saisie.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/ma/uin-campus/src/saisie.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/saisie.cpp.o.d
@@ -143,8 +139,6 @@ build src/CMakeFiles/uincampus_core.dir/saisie.cpp.o: CXX_COMPILER__uincampus_co
   INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
-  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
-  TARGET_PDB = src/libuincampus_core.pdb
 
 build src/CMakeFiles/uincampus_core.dir/calculs.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/ma/uin-campus/src/calculs.cpp || cmake_object_order_depends_target_uincampus_core
   DEP_FILE = src/CMakeFiles/uincampus_core.dir/calculs.cpp.o.d
@@ -152,8 +146,27 @@ build src/CMakeFiles/uincampus_core.dir/calculs.cpp.o: CXX_COMPILER__uincampus_c
   INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
-  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
-  TARGET_PDB = src/libuincampus_core.pdb
+
+build src/CMakeFiles/uincampus_core.dir/note.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/ma/uin-campus/src/note.cpp || cmake_object_order_depends_target_uincampus_core
+  DEP_FILE = src/CMakeFiles/uincampus_core.dir/note.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
+  OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
+  OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+
+build src/CMakeFiles/uincampus_core.dir/ue.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/ma/uin-campus/src/ue.cpp || cmake_object_order_depends_target_uincampus_core
+  DEP_FILE = src/CMakeFiles/uincampus_core.dir/ue.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
+  OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
+  OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
+
+build src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o: CXX_COMPILER__uincampus_core_unscanned_Debug /home/ma/uin-campus/src/etudiant.cpp || cmake_object_order_depends_target_uincampus_core
+  DEP_FILE = src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o.d
+  FLAGS = -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer
+  INCLUDES = -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated
+  OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
+  OBJECT_FILE_DIR = src/CMakeFiles/uincampus_core.dir
 
 
 # =============================================================================
@@ -163,14 +176,13 @@ build src/CMakeFiles/uincampus_core.dir/calculs.cpp.o: CXX_COMPILER__uincampus_c
 #############################################
 # Link the static library src/libuincampus_core.a
 
-build src/libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug src/CMakeFiles/uincampus_core.dir/version.cpp.o src/CMakeFiles/uincampus_core.dir/regles.cpp.o src/CMakeFiles/uincampus_core.dir/saisie.cpp.o src/CMakeFiles/uincampus_core.dir/calculs.cpp.o
+build src/libuincampus_core.a: CXX_STATIC_LIBRARY_LINKER__uincampus_core_Debug src/CMakeFiles/uincampus_core.dir/version.cpp.o src/CMakeFiles/uincampus_core.dir/regles.cpp.o src/CMakeFiles/uincampus_core.dir/saisie.cpp.o src/CMakeFiles/uincampus_core.dir/calculs.cpp.o src/CMakeFiles/uincampus_core.dir/note.cpp.o src/CMakeFiles/uincampus_core.dir/ue.cpp.o src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = src/CMakeFiles/uincampus_core.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = src/CMakeFiles/uincampus_core.dir/uincampus_core.pdb
   TARGET_FILE = src/libuincampus_core.a
-  TARGET_PDB = src/libuincampus_core.pdb
+  TARGET_PDB = uincampus_core.a.dbg
 
 
 #############################################
@@ -257,8 +269,6 @@ build app/CMakeFiles/uin-campus.dir/main.cpp.o: CXX_COMPILER__uin-campus_unscann
   INCLUDES = -I/home/ma/uin-campus/include
   OBJECT_DIR = app/CMakeFiles/uin-campus.dir
   OBJECT_FILE_DIR = app/CMakeFiles/uin-campus.dir
-  TARGET_COMPILE_PDB = app/CMakeFiles/uin-campus.dir/
-  TARGET_PDB = app/uin-campus.pdb
 
 
 # =============================================================================
@@ -275,9 +285,8 @@ build app/uin-campus: CXX_EXECUTABLE_LINKER__uin-campus_Debug app/CMakeFiles/uin
   OBJECT_DIR = app/CMakeFiles/uin-campus.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = app/CMakeFiles/uin-campus.dir/
   TARGET_FILE = app/uin-campus
-  TARGET_PDB = app/uin-campus.pdb
+  TARGET_PDB = uin-campus.dbg
 
 
 #############################################
@@ -384,14 +393,14 @@ build src/all: phony src/libuincampus_core.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | /home/ma/uin-campus/CMakeLists.txt /home/ma/uin-campus/app/CMakeLists.txt /home/ma/uin-campus/src/CMakeLists.txt /home/ma/uin-campus/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeCompilerIdDetection.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompileFeatures.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake /usr/share/cmake-3.28/Modules/CMakeFindBinUtils.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeNinjaFindMake.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitIncludeInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitLinkInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseLibraryArchitecture.cmake /usr/share/cmake-3.28/Modules/CMakeSystem.cmake.in /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeTestCompilerCommon.cmake /usr/share/cmake-3.28/Modules/Compiler/ADSP-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMCC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/AppleClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Borland-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Cray-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CrayClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GHS-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-FindBinUtils.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IAR-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Intel-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/MSVC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVHPC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OrangeC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PGI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PathScale-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SCO-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/TI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Tasking-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Watcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Internal/FeatureTesting.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Determine-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | /home/ma/uin-campus/CMakeLists.txt /home/ma/uin-campus/app/CMakeLists.txt /home/ma/uin-campus/src/CMakeLists.txt /home/ma/uin-campus/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/ma/uin-campus/CMakeLists.txt /home/ma/uin-campus/app/CMakeLists.txt /home/ma/uin-campus/src/CMakeLists.txt /home/ma/uin-campus/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeCompilerIdDetection.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompileFeatures.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake /usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake /usr/share/cmake-3.28/Modules/CMakeFindBinUtils.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeNinjaFindMake.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitIncludeInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseImplicitLinkInfo.cmake /usr/share/cmake-3.28/Modules/CMakeParseLibraryArchitecture.cmake /usr/share/cmake-3.28/Modules/CMakeSystem.cmake.in /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake /usr/share/cmake-3.28/Modules/CMakeTestCompilerCommon.cmake /usr/share/cmake-3.28/Modules/Compiler/ADSP-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMCC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/ARMClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/AppleClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Borland-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Cray-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/CrayClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GHS-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-FindBinUtils.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IAR-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /usr/share/cmake-3.28/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Intel-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/MSVC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVHPC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/OrangeC-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PGI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/PathScale-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SCO-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/TI-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Tasking-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/Watcom-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /usr/share/cmake-3.28/Modules/Internal/FeatureTesting.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Determine-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake: phony
+build /home/ma/uin-campus/CMakeLists.txt /home/ma/uin-campus/app/CMakeLists.txt /home/ma/uin-campus/src/CMakeLists.txt /home/ma/uin-campus/src/config.hpp.in /usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake /usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake /usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Compiler/GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-GNU.cmake /usr/share/cmake-3.28/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake-3.28/Modules/Platform/Linux.cmake /usr/share/cmake-3.28/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/3.28.3/CMakeCXXCompiler.cmake CMakeFiles/3.28.3/CMakeSystem.cmake: phony
 
 
 #############################################

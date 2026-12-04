@@ -25,6 +25,24 @@
 },
 {
   "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/note.cpp.o -c /home/ma/uin-campus/src/note.cpp",
+  "file": "/home/ma/uin-campus/src/note.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/note.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/ue.cpp.o -c /home/ma/uin-campus/src/ue.cpp",
+  "file": "/home/ma/uin-campus/src/ue.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/ue.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o -c /home/ma/uin-campus/src/etudiant.cpp",
+  "file": "/home/ma/uin-campus/src/etudiant.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/etudiant.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o app/CMakeFiles/uin-campus.dir/main.cpp.o -c /home/ma/uin-campus/app/main.cpp",
   "file": "/home/ma/uin-campus/app/main.cpp",
   "output": "app/CMakeFiles/uin-campus.dir/main.cpp.o"

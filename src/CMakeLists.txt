@@ -6,7 +6,10 @@ add_library(uincampus_core
 version.cpp
 regles.cpp
 saisie.cpp
-calculs.cpp)
+calculs.cpp
+note.cpp
+ue.cpp
+etudiant.cpp)
 add_library(uin::core ALIAS uincampus_core)
 target_include_directories(uincampus_core
 PUBLIC ${PROJECT_SOURCE_DIR}/include
