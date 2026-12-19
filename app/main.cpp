@@ -1,9 +1,14 @@
+#include "uincampus/erreurs.hpp"
+#include "uincampus/evaluation.hpp"
+#include "uincampus/persistence.hpp"
 #include "uincampus/uincampus.hpp"
 #include <cstddef>
 #include <cstdlib>
+#include <filesystem>
 #include <format>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <print>
 #include <span>
 #include <stdexcept>
@@ -32,21 +37,24 @@
 
 [[nodiscard]] std::unique_ptr<uin::ModeEvaluation> saisirModeEvaluation()
 {
-    std::println(" Mode d'évaluation : 1. Examen seul, 2. Contrôle continu + examen, "
-                 "3. Moyenne de devoirs");
+    std::println(
+        " Mode d'évaluation : 1. Examen seul, 2. Contrôle continu + examen, 3. Moyenne de devoirs");
+    uin::ParametresEvaluation p;
     switch (uin::lireEntier(" Choix (1 à 3) : ", 1, 3)) {
     case 1:
-        return std::make_unique<uin::ExamenSeul>();
-    case 2: {
-        const int pourcentage =
-            uin::lireEntier(" Poids du contrôle continu en % (10 à 90) : ", 10, 90);
-        return std::make_unique<uin::ControleContinuEtExamen>(pourcentage / 100.0);
+        p.type = uin::TypeEvaluation::ExamenSeul;
+        break;
+    case 2:
+        p.type = uin::TypeEvaluation::ControleContinuEtExamen;
+        p.poidsControleContinu =
+            uin::lireEntier(" Poids du contrôle continu en % (10 à 90) : ", 10, 90) / 100.0;
+        break;
+    default:
+        p.type = uin::TypeEvaluation::MoyenneDesDevoirs;
+        p.nombreDevoirs = uin::lireEntier(" Nombre de devoirs (2 à 10) : ", 2, 10);
+        break;
     }
-    default: {
-        const int nombre = uin::lireEntier(" Nombre de devoirs (2 à 10) : ", 2, 10);
-        return std::make_unique<uin::MoyenneDesDevoirs>(nombre);
-    }
-    }
+    return uin::creerModeEvaluation(p);
 }
 
 [[nodiscard]] uin::UE saisirUE(int numero)
@@ -132,82 +140,173 @@ void afficherClassement(const uin::Promotion& promotion, const uin::Enseignant& 
     }
 }
 
-int main()
+[[nodiscard]] uin::DonneesUIN saisirDonnees()
+{
+    uin::Promotion promotion{uin::lireTexteNonVide("Nom de la promotion : ")};
+    // 1. Programme du semestre (les UE sont partagées entre les étudiants)
+    uin::Semestre semestre{uin::lireTexteNonVide("Semestre (ex. B2 Informatique - S3) : ")};
+    const int nbUE = uin::lireEntier("Nombre d'UE (1 a 30) : ", 1, 30);
+    for (int i{1}; i <= nbUE; ++i) {
+        try {
+            semestre.ajouterUE(saisirUE(i));
+        } catch (const uin::ConflitDonnees& e) {
+            std::println(std::cerr, " {} - UE ignoree", e.what());
+        } catch (const std::invalid_argument& e) {
+            std::println(std::cerr, " {} - UE ignoree", e.what());
+        }
+    }
+
+    std::println("\nProgramme - {} ({} credits)", semestre.libelle(), semestre.totalCredits());
+    for (const auto& ue : semestre.ues()) {
+        std::println(" {:<8} {:<30} {:>2} cr. {}", ue->code(), ue->intitule(), ue->credits(),
+                     ue->evaluation().description());
+    }
+
+    const int anneeEntree = uin::lireEntier("\nAnnee d'entree (2000 a 2100) : ", 2000, 2100);
+    uin::Matricule::Generateur generateur{anneeEntree};
+    const int nbEtudiants = uin::lireEntier("\nNombre d'etudiants (1 a 100) : ", 1, 100);
+
+    for (int i{1}; i <= nbEtudiants; ++i) {
+        std::println("\nEtudiant {}", i);
+        uin::Etudiant etudiant{
+            uin::Identite{
+                .matricule = saisirMatricule(generateur),
+                .nom = uin::lireTexteNonVide(" Nom : "),
+                .prenom = uin::lireTexteNonVide(" Prenom : "),
+            },
+        };
+        for (const auto& ue : semestre.ues()) {
+            etudiant.enregistrerResultat(ue, saisirNoteFinale(*ue));
+        }
+        try {
+            promotion.inscrire(std::move(etudiant));
+        } catch (const uin::ConflitDonnees& e) {
+            std::println(std::cerr, " {} - etudiant ignore", e.what());
+        }
+    }
+
+    std::println("\nResponsable pedagogique");
+    const uin::EtatCivil ec1 = saisirEtatCivil();
+    const uin::Grade grade = saisirGrade();
+    const std::string spec = uin::lireTexteNonVide(" Specialite : ");
+
+    std::println("\nAgent de scolarite");
+    const uin::EtatCivil ec2 = saisirEtatCivil();
+    const std::string fonction = uin::lireTexteNonVide(" Fonction : ");
+
+    return uin::DonneesUIN{
+        .semestre = std::move(semestre),
+        .promotion = std::move(promotion),
+        .responsable = uin::Enseignant{ec1, grade, spec},
+        .agent = uin::Administratif{ec2, "Scolarite", fonction},
+        .generateur = generateur,
+    };
+}
+
+void afficherRapports(const uin::DonneesUIN& d)
+{
+    for (const uin::Etudiant& e : d.promotion.etudiants()) {
+        afficherReleve(e, d.responsable, d.agent);
+    }
+    afficherClassement(d.promotion, d.responsable);
+
+    std::vector<const uin::Personne*> annuaire{&d.responsable, &d.agent};
+    for (const uin::Etudiant& e : d.promotion.etudiants()) {
+        annuaire.push_back(&e);
+    }
+    afficherAnnuaire(annuaire);
+}
+
+// ---------------------------------------------------------------------------
+// Options de la ligne de commande
+// ---------------------------------------------------------------------------
+
+enum class Suite { Continuer, Terminer, Erreur };
+
+struct Options {
+    std::optional<std::filesystem::path> fichierDonnees;
+    std::optional<std::filesystem::path> fichierCsv;
+};
+
+void afficherAide()
+{
+    std::println("Usage : uin-campus [options]");
+    std::println("  --aide                 affiche cette aide");
+    std::println("  --version              affiche la version");
+    std::println("  --donnees FICHIER.json charge ce fichier s'il existe, et y sauvegarde");
+    std::println("  --export-csv FICHIER   exporte les notes au format CSV");
+}
+
+[[nodiscard]] Suite traiterOptions(std::span<char*> args, Options& options)
+{
+    for (std::size_t i{1}; i < args.size(); ++i) {
+        const std::string_view option{args[i]};
+        if (option == "--aide") {
+            afficherAide();
+            return Suite::Terminer;
+        }
+        if (option == "--version") {
+            std::println("UIN-Campus {}", uin::version());
+            return Suite::Terminer;
+        }
+        if (option == "--donnees" || option == "--export-csv") {
+            if (i + 1 >= args.size()) {
+                std::println(std::cerr, "L'option {} attend un nom de fichier", option);
+                return Suite::Erreur;
+            }
+            ++i;
+            if (option == "--donnees") {
+                options.fichierDonnees = std::filesystem::path{args[i]};
+            } else {
+                options.fichierCsv = std::filesystem::path{args[i]};
+            }
+            continue;
+        }
+        std::println(std::cerr, "Option inconnue : {}", option);
+        afficherAide();
+        return Suite::Erreur;
+    }
+    return Suite::Continuer;
+}
+
+int main(int argc, char* argv[])
 {
     try {
-        std::println("UIN-Campus {} - Saisie d'une promotion\n", uin::version());
-        uin::Promotion promotion{uin::lireTexteNonVide("Nom de la promotion : ")};
-        // 1. Programme du semestre (les UE sont partagées entre les étudiants)
-        uin::Semestre semestre{uin::lireTexteNonVide("Semestre (ex. B2 Informatique - S3) : ")};
-        const int nbUE = uin::lireEntier("Nombre d'UE (1 a 30) : ", 1, 30);
-        for (int i{1}; i <= nbUE; ++i) {
-            try {
-                semestre.ajouterUE(saisirUE(i));
-            } catch (const uin::ConflitDonnees& e) {
-                std::println(stderr, " {} — UE ignorée", e.what());
-            }
+        Options options;
+        switch (traiterOptions(std::span<char*>{argv, static_cast<std::size_t>(argc)}, options)) {
+        case Suite::Terminer:
+            return EXIT_SUCCESS;
+        case Suite::Erreur:
+            return EXIT_FAILURE;
+        case Suite::Continuer:
+            break;
         }
 
-        std::println("\nProgramme - {} ({} credits)", semestre.libelle(), semestre.totalCredits());
-        for (const auto& ue : semestre.ues()) {
-            std::println(" {:<8} {:<30} {:>2} cr. {}", ue->code(), ue->intitule(), ue->credits(),
-                         ue->evaluation().description());
+        std::println("UIN-Campus {}\n", uin::version());
+
+        uin::DonneesUIN donnees =
+            (options.fichierDonnees && std::filesystem::exists(*options.fichierDonnees))
+                ? uin::charger(*options.fichierDonnees)
+                : saisirDonnees();
+
+        afficherRapports(donnees);
+
+        if (options.fichierDonnees) {
+            uin::sauvegarder(donnees, *options.fichierDonnees);
+            std::println("\nDonnées sauvegardées dans {}", options.fichierDonnees->string());
         }
-
-        const int anneeEntree = uin::lireEntier("\nAnnee d'entree (2000 a 2100) : ", 2000, 2100);
-        uin::Matricule::Generateur generateur{anneeEntree};
-        const int nbEtudiants = uin::lireEntier("\nNombre d'etudiants (1 a 100) : ", 1, 100);
-
-        for (int i{1}; i <= nbEtudiants; ++i) {
-            std::println("\nEtudiant {}", i);
-            uin::Etudiant etudiant{
-                uin::Identite{
-                    .matricule = saisirMatricule(generateur),
-                    .nom = uin::lireTexteNonVide(" Nom : "),
-                    .prenom = uin::lireTexteNonVide(" Prenom : "),
-                },
-            };
-            for (const auto& ue : semestre.ues()) {
-                etudiant.enregistrerResultat(ue, saisirNoteFinale(*ue));
-            }
-            try {
-                promotion.inscrire(std::move(etudiant));
-            } catch (const uin::ConflitDonnees& e) {
-                std::println(stderr, " {} — étudiant ignoré", e.what());
-            }
+        if (options.fichierCsv) {
+            uin::exporterNotesCsv(donnees.promotion, *options.fichierCsv);
+            std::println("Notes exportées dans {}", options.fichierCsv->string());
         }
-
-        std::println("\nResponsable pedagogique");
-        const uin::EtatCivil ec1 = saisirEtatCivil();
-        const uin::Grade grade = saisirGrade();
-        const std::string spec = uin::lireTexteNonVide(" Specialite : ");
-        const uin::Enseignant responsable{ec1, grade, spec};
-
-        std::println("\nAgent de scolarite");
-        const uin::EtatCivil ec2 = saisirEtatCivil();
-        const std::string fonction = uin::lireTexteNonVide(" Fonction : ");
-        // Ordre du constructeur : (etat civil, service, fonction)
-        const uin::Administratif agent{ec2, "Scolarite", fonction};
-
-        for (const uin::Etudiant& e : promotion.etudiants()) {
-            afficherReleve(e, responsable, agent);
-        }
-        afficherClassement(promotion, responsable);
-
-        std::vector<const uin::Personne*> annuaire{&responsable, &agent};
-        for (const uin::Etudiant& e : promotion.etudiants()) {
-            annuaire.push_back(&e);
-        }
-        afficherAnnuaire(annuaire);
     } catch (const uin::SaisieInterrompue& e) {
-        std::println(stderr, "\n{}", e.what());
+        std::println(std::cerr, "\n{}", e.what());
         return 2;
-        // code spécifique : saisie incomplète
     } catch (const uin::ErreurUIN& e) {
-        std::println(stderr, "Erreur : {}", e.what());
+        std::println(std::cerr, "Erreur : {}", e.what());
         return EXIT_FAILURE;
     } catch (const std::exception& e) {
-        std::println(stderr, "Erreur inattendue : {}", e.what());
+        std::println(std::cerr, "Erreur inattendue : {}", e.what());
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;
