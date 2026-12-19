@@ -79,6 +79,12 @@
 },
 {
   "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/semestre.cpp.o -c /home/ma/uin-campus/src/semestre.cpp",
+  "file": "/home/ma/uin-campus/src/semestre.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/semestre.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o app/CMakeFiles/uin-campus.dir/main.cpp.o -c /home/ma/uin-campus/app/main.cpp",
   "file": "/home/ma/uin-campus/app/main.cpp",
   "output": "app/CMakeFiles/uin-campus.dir/main.cpp.o"

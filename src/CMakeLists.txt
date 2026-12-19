@@ -15,9 +15,9 @@ add_library(uincampus_core
   enseignant.cpp
   administratif.cpp
   promotion.cpp
-  promotion.cpp
   matricule.cpp
-  evaluation.cpp)
+  evaluation.cpp
+  semestre.cpp)
 
 add_library(uin::core ALIAS uincampus_core)
 

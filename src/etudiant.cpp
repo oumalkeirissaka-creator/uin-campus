@@ -1,4 +1,5 @@
 #include "uincampus/etudiant.hpp"
+#include <cassert>
 #include <format>
 #include <stdexcept>
 #include <utility>
@@ -27,24 +28,27 @@ std::string Etudiant::nomComplet() const
     return std::format("{} {}", identite_.prenom, identite_.nom);
 }
 
-void Etudiant::enregistrerResultat(UE ue, Note note)
+void Etudiant::enregistrerResultat(std::shared_ptr<const UE> ue, Note note)
 {
+    if (!ue) {
+        throw std::invalid_argument("Etudiant::enregistrerResultat : UE absente");
+    }
     for (ResultatUE& resultat : resultats_) {
-        if (resultat.ue.code() == ue.code()) {
+        if (resultat.ue->code() == ue->code()) {
             resultat.note = note;
             return;
         }
     }
     resultats_.push_back(ResultatUE{.ue = std::move(ue), .note = note});
 }
-
 double Etudiant::moyenne() const
 {
-    double sommePonderee = 0.0;
-    double sommeCoefficients = 0.0;
-    for (const auto& r : resultats_) {
-        sommePonderee += r.note.valeur() * r.ue.coefficient();
-        sommeCoefficients += r.ue.coefficient();
+    assert(aDesResultats() && "Etudiant::moyenne() : aucun résultat");
+    double sommePonderee{0.0};
+    double sommeCoefficients{0.0};
+    for (const auto& [ue, note] : resultats_) {
+        sommePonderee += note.valeur() * ue->coefficient();
+        sommeCoefficients += ue->coefficient();
     }
     return sommePonderee / sommeCoefficients;
 }
@@ -54,7 +58,7 @@ int Etudiant::creditsObtenus() const
     int total = 0;
     for (const auto& r : resultats_) {
         if (r.note.valeur() >= 10.0) {
-            total += r.ue.credits();
+            total += r.ue->credits();
         }
     }
     return total;
@@ -64,7 +68,7 @@ int Etudiant::creditsInscrits() const
 {
     int total = 0;
     for (const auto& r : resultats_) {
-        total += r.ue.credits();
+        total += r.ue->credits();
     }
     return total;
 }
