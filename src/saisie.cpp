@@ -1,85 +1,80 @@
 #include "uincampus/saisie.hpp"
-#include "uincampus/regles.hpp"
+#include "uincampus/erreurs.hpp"
+#include <algorithm>
+#include <format>
 #include <iostream>
 #include <sstream>
 namespace uin {
 namespace {
-struct EntierLu {
-    bool valide{false};
-    int valeur{0};
-};
-struct ReelLu {
-    bool valide{false};
-    double valeur{0.0};
-};
 std::string lireLigne(std::string_view invite)
 {
     std::cout << invite;
     std::string ligne;
-    std::getline(std::cin, ligne);
+    if (!std::getline(std::cin, ligne)) {
+        throw SaisieInterrompue{};
+        // plus de valeur de repli : l'erreur est signalée
+    }
     return ligne;
 }
-[[nodiscard]] EntierLu versEntier(const std::string& texte)
+} // namespace
+std::optional<int> versEntier(std::string_view texte)
 {
-    std::istringstream flux{texte};
+    std::istringstream flux{std::string{texte}};
     int valeur{};
     char reste{};
-    const bool valide = (flux >> valeur) && !(flux >> reste);
-    return {valide, valeur};
+    if (!(flux >> valeur) || (flux >> reste)) {
+        return std::nullopt;
+    }
+    return valeur;
 }
-[[nodiscard]] ReelLu versReel(std::string texte)
+std::expected<double, std::string> versReel(std::string_view texte)
 {
-    for (char& c : texte)
-        if (c == ',')
-            c = '.';
-    std::istringstream flux{texte};
+    std::string copie{texte};
+    std::ranges::replace(copie, ',', '.');
+    std::istringstream flux{copie};
     double valeur{};
     char reste{};
-    const bool valide = (flux >> valeur) && !(flux >> reste);
-    return {valide, valeur};
+    if (!(flux >> valeur) || (flux >> reste)) {
+        return std::unexpected(std::format("« {} » n'est pas un nombre (ex. 12.5 ou 12,5)", texte));
+    }
+    return valeur;
 }
-} // namespace
 std::string lireTexte(std::string_view invite)
 {
     return lireLigne(invite);
 }
-int lireEntier(std::string_view invite, int min, int max)
-{
-    while (std::cin) {
-        const auto [valide, valeur] = versEntier(lireLigne(invite));
-        if (!valide)
-            std::cout << "Saisie invalide : entrez un nombre entier.\n";
-        else if (valeur < min || valeur > max)
-            std::cout << "La valeur doit etre comprise entre " << min << " et " << max << ".\n";
-        else
-            return valeur;
-    }
-    return min;
-}
-double lireNote(std::string_view invite)
-{
-    while (std::cin) {
-        const auto [valide, note] = versReel(lireLigne(invite));
-        if (!valide)
-            std::cout << "Saisie invalide : entrez un nombre (ex. 12.5 ou 12,5).\n";
-        else if (!estNoteValide(note))
-            std::cout << "La note doit etre comprise entre " << noteMin << " et " << noteMax
-                      << ".\n";
-        else
-            return note;
-    }
-    return noteMin;
-}
-
 std::string lireTexteNonVide(std::string_view invite)
 {
-    while (std::cin) {
+    while (true) {
         std::string ligne = lireLigne(invite);
         if (ligne.find_first_not_of(" \t") != std::string::npos) {
             return ligne;
         }
         std::cout << " Ce champ est obligatoire.\n";
     }
-    return {};
+}
+int lireEntier(std::string_view invite, int min, int max)
+{
+    while (true) {
+        const std::optional<int> valeur = versEntier(lireLigne(invite));
+        if (!valeur) {
+            std::cout << " Saisie invalide : entrez un nombre entier.\n";
+        } else if (*valeur < min || *valeur > max) {
+            std::cout << std::format(" La valeur doit être comprise entre {} et {}.\n", min, max);
+        } else {
+            return *valeur;
+        }
+    }
+}
+Note lireNote(std::string_view invite)
+{
+    while (true) {
+        const std::expected<Note, std::string> note =
+            versReel(lireLigne(invite)).and_then(Note::essayer);
+        if (note) {
+            return *note;
+        }
+        std::cout << " " << note.error() << '\n';
+    }
 }
 } // namespace uin

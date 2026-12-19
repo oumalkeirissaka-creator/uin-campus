@@ -1,4 +1,5 @@
 #include "uincampus/promotion.hpp"
+#include "uincampus/erreurs.hpp"
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -16,15 +17,16 @@ Promotion::Promotion(std::string nom) : nom_{std::move(nom)}
         throw std::invalid_argument("Promotion : le nom est obligatoire");
     }
 }
+
 void Promotion::inscrire(Etudiant etudiant)
 {
     if (etudiants_.size() >= effectifMax) {
-        throw std::length_error(
-            std::format("La promotion {} est pleine ({} etudiants maximum)", nom_, effectifMax));
+        throw CapaciteAtteinte{
+            std::format("{} : effectif maximal atteint ({} étudiants)", nom_, effectifMax)};
     }
     if (estInscrit(etudiant.matricule().texte())) {
-        throw std::invalid_argument(
-            std::format("Le matricule {} est deja inscrit en {}", etudiant.matricule(), nom_));
+        throw ConflitDonnees{
+            std::format("Le matricule {} est déjà inscrit en {}", etudiant.matricule(), nom_)};
     }
     etudiants_.push_back(std::move(etudiant));
 }

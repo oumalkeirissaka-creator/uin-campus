@@ -143,8 +143,8 @@ int main()
         for (int i{1}; i <= nbUE; ++i) {
             try {
                 semestre.ajouterUE(saisirUE(i));
-            } catch (const std::invalid_argument& e) {
-                std::println(std::cerr, " {} - UE ignoree", e.what());
+            } catch (const uin::ConflitDonnees& e) {
+                std::println(stderr, " {} — UE ignorée", e.what());
             }
         }
 
@@ -172,8 +172,8 @@ int main()
             }
             try {
                 promotion.inscrire(std::move(etudiant));
-            } catch (const std::invalid_argument& e) {
-                std::println(std::cerr, " {} - etudiant ignore", e.what());
+            } catch (const uin::ConflitDonnees& e) {
+                std::println(stderr, " {} — étudiant ignoré", e.what());
             }
         }
 
@@ -199,8 +199,15 @@ int main()
             annuaire.push_back(&e);
         }
         afficherAnnuaire(annuaire);
+    } catch (const uin::SaisieInterrompue& e) {
+        std::println(stderr, "\n{}", e.what());
+        return 2;
+        // code spécifique : saisie incomplète
+    } catch (const uin::ErreurUIN& e) {
+        std::println(stderr, "Erreur : {}", e.what());
+        return EXIT_FAILURE;
     } catch (const std::exception& e) {
-        std::println(std::cerr, "Erreur : {}", e.what());
+        std::println(stderr, "Erreur inattendue : {}", e.what());
         return EXIT_FAILURE;
     }
     return EXIT_SUCCESS;

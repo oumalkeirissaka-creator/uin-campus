@@ -3,12 +3,26 @@
 #include <ostream>
 #include <stdexcept>
 namespace uin {
-Note::Note(double valeur) : valeur_(valeur)
+namespace {
+std::string messageNoteInvalide(double valeur)
 {
-    if (!estNoteValide(valeur)) {
-        throw std::invalid_argument(std::format("Note invalide : {}", valeur));
+    return std::format("Note invalide : {} (attendu entre {} et {})", valeur, noteMin, noteMax);
+}
+} // namespace
+Note::Note(double valeur) : valeur_{valeur}
+{
+    if (!estNoteValide(valeur_)) {
+        throw std::invalid_argument(messageNoteInvalide(valeur_));
     }
 }
+std::expected<Note, std::string> Note::essayer(double valeur)
+{
+    if (!estNoteValide(valeur)) {
+        return std::unexpected(messageNoteInvalide(valeur));
+    }
+    return Note{valeur};
+}
+
 Note Note::depuisBareme(double valeur, double bareme)
 {
     if (!(bareme > 0.0)) {
@@ -19,8 +33,6 @@ Note Note::depuisBareme(double valeur, double bareme)
 std::ostream& operator<<(std::ostream& flux, const Note& note)
 {
     return flux << note.valeur();
-}
 
-namespace litteraux {
 } // namespace litteraux
 } // namespace uin

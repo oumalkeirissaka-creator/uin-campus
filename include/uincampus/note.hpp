@@ -1,12 +1,18 @@
-#include <compare>
-#include <format>
-#include <iosfwd>
 #pragma once
 #include "uincampus/regles.hpp"
+#include <compare>
+#include <expected>
+#include <format>
+#include <iosfwd>
+#include <string>
+
 namespace uin {
 class Note {
   public:
+    /// @throws std::invalid_argument si la valeur est hors de [noteMin ; noteMax]
     explicit Note(double valeur);
+    /// Version sans exception du constructeur : la note, ou le message d'erreur.
+    [[nodiscard]] static std::expected<Note, std::string> essayer(double valeur);
     [[nodiscard]] static Note depuisBareme(double valeur, double bareme);
     [[nodiscard]] double valeur() const { return valeur_; }
     [[nodiscard]] bool estValidante() const { return valeur_ >= seuilValidation; }
@@ -17,6 +23,7 @@ class Note {
   private:
     double valeur_;
 };
+
 inline namespace litteraux {
 constexpr Note operator""_note(long double valeur)
 {

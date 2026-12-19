@@ -1,4 +1,5 @@
 #pragma once
+#include "erreurs.hpp"
 #include "uincampus/administratif.hpp"
 #include "uincampus/calculs.hpp"
 #include "uincampus/enseignant.hpp"
