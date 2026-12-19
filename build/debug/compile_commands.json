@@ -43,9 +43,39 @@
 },
 {
   "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/personne.cpp.o -c /home/ma/uin-campus/src/personne.cpp",
+  "file": "/home/ma/uin-campus/src/personne.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/personne.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/enseignant.cpp.o -c /home/ma/uin-campus/src/enseignant.cpp",
+  "file": "/home/ma/uin-campus/src/enseignant.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/enseignant.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/administratif.cpp.o -c /home/ma/uin-campus/src/administratif.cpp",
+  "file": "/home/ma/uin-campus/src/administratif.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/administratif.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/promotion.cpp.o -c /home/ma/uin-campus/src/promotion.cpp",
+  "file": "/home/ma/uin-campus/src/promotion.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/promotion.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
   "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/matricule.cpp.o -c /home/ma/uin-campus/src/matricule.cpp",
   "file": "/home/ma/uin-campus/src/matricule.cpp",
   "output": "src/CMakeFiles/uincampus_core.dir/matricule.cpp.o"
+},
+{
+  "directory": "/home/ma/uin-campus/build/debug",
+  "command": "/usr/bin/c++ -I/home/ma/uin-campus/include -I/home/ma/uin-campus/build/debug/src/generated -g -std=gnu++23 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -fsanitize=address,undefined -fno-omit-frame-pointer -o src/CMakeFiles/uincampus_core.dir/evaluation.cpp.o -c /home/ma/uin-campus/src/evaluation.cpp",
+  "file": "/home/ma/uin-campus/src/evaluation.cpp",
+  "output": "src/CMakeFiles/uincampus_core.dir/evaluation.cpp.o"
 },
 {
   "directory": "/home/ma/uin-campus/build/debug",

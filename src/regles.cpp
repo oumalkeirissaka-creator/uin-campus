@@ -1,4 +1,5 @@
 #include "uincampus/regles.hpp"
+
 namespace uin {
 Mention mentionPour(double moyenne)
 {
@@ -10,21 +11,21 @@ Mention mentionPour(double moyenne)
     }
     return static_cast<Mention>(rang);
 }
+
 std::string_view libelle(Mention mention)
 {
-    using enum Mention;
     switch (mention) {
-    case Ajourne:
-        return "Ajourné";
-    case Passable:
+    case Mention::Ajourne:
+        return "Ajourne";
+    case Mention::Passable:
         return "Passable";
-    case AssezBien:
+    case Mention::AssezBien:
         return "Assez bien";
-    case Bien:
+    case Mention::Bien:
         return "Bien";
-    case TresBien:
-        return "Très bien";
+    case Mention::TresBien:
+        return "Tres bien";
     }
-    return "Inconnue";
+    return "Ajourne";
 }
 } // namespace uin

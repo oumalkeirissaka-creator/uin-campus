@@ -1,7 +1,7 @@
 #include "uincampus/version.hpp"
-#include "uincampus/config.hpp"
-// généré par CMake
+#include "uincampus/config.hpp" // généré par CMake
 #include <format>
+
 namespace uin {
 namespace {
 std::string compilateur()
@@ -18,10 +18,12 @@ std::string compilateur()
 #endif
 }
 } // namespace
+
 std::string_view version()
 {
     return config::version;
 }
+
 std::string informationsConstruction()
 {
     const std::string_view configuration = config::typeConstruction.empty()

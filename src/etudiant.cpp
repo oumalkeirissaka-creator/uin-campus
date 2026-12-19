@@ -4,13 +4,16 @@
 #include <utility>
 
 namespace uin {
-Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)}
+
+Etudiant::Etudiant(Identite identite)
+    : Personne(EtatCivil{identite.nom, identite.prenom}), identite_{std::move(identite)}
 {
     if (identite_.nom.empty() || identite_.prenom.empty()) {
         throw std::invalid_argument(std::format(
             "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule.texte()));
     }
 }
+
 Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats)
     : Etudiant(std::move(identite))
 {
@@ -24,7 +27,7 @@ std::string Etudiant::nomComplet() const
     return std::format("{} {}", identite_.prenom, identite_.nom);
 }
 
-void Etudiant::enregistrerResultat(const UE& ue, Note note)
+void Etudiant::enregistrerResultat(UE ue, Note note)
 {
     for (ResultatUE& resultat : resultats_) {
         if (resultat.ue.code() == ue.code()) {
@@ -32,7 +35,7 @@ void Etudiant::enregistrerResultat(const UE& ue, Note note)
             return;
         }
     }
-    resultats_.push_back(ResultatUE{.ue = ue, .note = note});
+    resultats_.push_back(ResultatUE{.ue = std::move(ue), .note = note});
 }
 
 double Etudiant::moyenne() const
@@ -65,7 +68,6 @@ int Etudiant::creditsInscrits() const
     }
     return total;
 }
-
 Mention Etudiant::mention() const
 {
     return mentionPour(moyenne());

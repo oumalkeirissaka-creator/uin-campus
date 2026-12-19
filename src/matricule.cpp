@@ -1,75 +1,83 @@
 #include "uincampus/matricule.hpp"
-#include <format>
+
+#include <charconv>
 #include <stdexcept>
 #include <utility>
+
 namespace uin {
-namespace {
-/// Convertit une suite de chiffres (déjà vérifiée) en entier.
-int versEntier(std::string_view chiffres)
-{
-    int valeur{0};
-    for (char c : chiffres) {
-        valeur = valeur * 10 + (c - '0');
-    }
-    return valeur;
-}
-constexpr bool estChiffre(char c)
-{
-    return c >= '0' && c <= '9';
-}
-} // namespace
-bool Matricule::estValide(std::string_view texte)
-{
-    // Forme attendue : PREFIXE + "-AAAA-NNN"
-    if (texte.size() != prefixe.size() + 9 || !texte.starts_with(prefixe)) {
-        return false;
-    }
-    const std::string_view suite = texte.substr(prefixe.size());
-    // "-AAAA-NNN"
-    if (suite[0] != '-' || suite[5] != '-') {
-        return false;
-    }
-    for (std::size_t i{1}; i < suite.size(); ++i) {
-        if (i != 5 && !estChiffre(suite[i])) {
-            return false;
-        }
-    }
-    return versEntier(suite.substr(6, 3)) >= 1;
-    // le numéro 000 n'existe pas
-}
+
 Matricule::Matricule(std::string texte) : texte_{std::move(texte)}
 {
     if (!estValide(texte_)) {
-        throw std::invalid_argument(std::format(
-            "Matricule invalide : « {} » (format attendu : {}-AAAA-NNN)", texte_, prefixe));
+        throw std::invalid_argument{"Matricule invalide : " + texte_};
     }
 }
+
+bool Matricule::estValide(std::string_view texte)
+{
+    // Format attendu : UIN-AAAA-NNN  -> 12 caracteres
+    if (texte.size() != 12) {
+        return false;
+    }
+    if (texte.substr(0, 4) != "UIN-") {
+        return false;
+    }
+    if (texte[8] != '-') {
+        return false;
+    }
+
+    int annee = 0;
+    int numero = 0;
+
+    auto resAnnee = std::from_chars(texte.data() + 4, texte.data() + 8, annee);
+    if (resAnnee.ec != std::errc() || resAnnee.ptr != texte.data() + 8) {
+        return false;
+    }
+
+    auto resNumero = std::from_chars(texte.data() + 9, texte.data() + 12, numero);
+    if (resNumero.ec != std::errc() || resNumero.ptr != texte.data() + 12) {
+        return false;
+    }
+
+    if (annee < 2000 || annee > 2100) {
+        return false;
+    }
+    if (numero < 1 || numero > numeroMax) {
+        return false;
+    }
+    return true;
+}
+
 int Matricule::annee() const
 {
-    return versEntier(std::string_view{texte_}.substr(prefixe.size() + 1, 4));
+    return std::stoi(texte_.substr(4, 4));
 }
+
 int Matricule::numero() const
 {
-    return versEntier(std::string_view{texte_}.substr(prefixe.size() + 6, 3));
+    return std::stoi(texte_.substr(9, 3));
 }
+
 Matricule::Generateur::Generateur(int annee, int dernierNumero)
     : annee_{annee}, dernierNumero_{dernierNumero}
 {
-    if (annee_ < 1000 || annee_ > 9999) {
-        throw std::invalid_argument(std::format("Générateur : année invalide ({})", annee_));
+    if (annee_ < 2000 || annee_ > 2100) {
+        throw std::invalid_argument{"Annee invalide pour le generateur"};
     }
-    if (dernierNumero_ < 0 || dernierNumero_ > numeroMax) {
-        throw std::invalid_argument(
-            std::format("Générateur : dernier numéro invalide ({})", dernierNumero_));
+    if (dernierNumero_ < 0 || dernierNumero_ >= numeroMax) {
+        throw std::invalid_argument{"Dernier numero invalide pour le generateur"};
     }
 }
+
 Matricule Matricule::Generateur::suivant()
 {
     if (dernierNumero_ >= numeroMax) {
-        throw std::length_error(
-            std::format("Plus aucun numéro de matricule disponible pour {}", annee_));
+        throw std::overflow_error{"Plus de matricule disponible pour l'annee"};
     }
     ++dernierNumero_;
-    return Matricule{std::format("{}-{:04}-{:03}", prefixe, annee_, dernierNumero_)};
+    std::string numero = std::to_string(dernierNumero_);
+    numero = std::string(3 - numero.size(), '0') + numero;
+    return Matricule{"UIN-" + std::to_string(annee_) + "-" + numero};
 }
+
 } // namespace uin

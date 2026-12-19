@@ -1,12 +1,12 @@
 #include "uincampus/note.hpp"
 #include <format>
+#include <ostream>
 #include <stdexcept>
 namespace uin {
-Note::Note(double valeur) : valeur_{valeur}
+Note::Note(double valeur) : valeur_(valeur)
 {
-    if (!estNoteValide(valeur_)) {
-        throw std::invalid_argument(
-            std::format("Note invalide : {} (attendu entre {} et {})", valeur_, noteMin, noteMax));
+    if (!estNoteValide(valeur)) {
+        throw std::invalid_argument(std::format("Note invalide : {}", valeur));
     }
 }
 Note Note::depuisBareme(double valeur, double bareme)
@@ -15,6 +15,12 @@ Note Note::depuisBareme(double valeur, double bareme)
         throw std::invalid_argument(std::format("Barème invalide : {}", bareme));
     }
     return Note{valeur * noteMax / bareme};
-    // le constructeur vérifie le résultat
 }
+std::ostream& operator<<(std::ostream& flux, const Note& note)
+{
+    return flux << note.valeur();
+}
+
+namespace litteraux {
+} // namespace litteraux
 } // namespace uin

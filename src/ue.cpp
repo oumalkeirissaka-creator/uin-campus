@@ -2,12 +2,13 @@
 #include <format>
 #include <stdexcept>
 #include <utility>
+
 namespace uin {
+
 UE::UE(std::string code, std::string intitule, int credits, double coefficient)
     : code_{std::move(code)}, intitule_{std::move(intitule)}, credits_{credits},
       coefficient_{coefficient}
 {
-    // On vérifie les ATTRIBUTS : les paramètres code et intitule ont été déplacés.
     if (code_.empty()) {
         throw std::invalid_argument("UE : le code est obligatoire");
     }
@@ -23,7 +24,7 @@ UE::UE(std::string code, std::string intitule, int credits, double coefficient)
             std::format("UE {} : coefficient invalide ({})", code_, coefficient_));
     }
 }
-// Constructeur principal
+
 UE::UE(std::string code, std::string intitule, int credits)
     : UE(std::move(code), std::move(intitule), credits, static_cast<double>(credits))
 {

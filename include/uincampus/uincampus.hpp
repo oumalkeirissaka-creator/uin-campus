@@ -1,8 +1,13 @@
 #pragma once
+#include "uincampus/administratif.hpp"
 #include "uincampus/calculs.hpp"
+#include "uincampus/enseignant.hpp"
 #include "uincampus/etudiant.hpp"
+#include "uincampus/evaluation.hpp"
 #include "uincampus/matricule.hpp"
 #include "uincampus/note.hpp"
+#include "uincampus/personne.hpp"
+#include "uincampus/promotion.hpp"
 #include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
 #include "uincampus/ue.hpp"
