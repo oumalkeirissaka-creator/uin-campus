@@ -8,6 +8,13 @@ namespace uin {
 /// Invariants : nom non vide ; matricules uniques.
 class Promotion {
   public:
+    static constexpr std::size_t effectifMax = 200;
+    /// Une ligne du classement. Les ex æquo partagent le même rang (1, 2, 2, 4…).
+    struct LigneClassement {
+        int rang;
+        const Etudiant* etudiant;
+    };
+
     /// @throws std::invalid_argument si le nom est vide
     explicit Promotion(std::string nom);
     [[nodiscard]] const std::string& nom() const { return nom_; }

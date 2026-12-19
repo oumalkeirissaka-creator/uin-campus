@@ -4,18 +4,13 @@
 #include <utility>
 
 namespace uin {
-
 Etudiant::Etudiant(Identite identite) : identite_{std::move(identite)}
 {
-    if (identite_.matricule.empty()) {
-        throw std::invalid_argument("Étudiant : le matricule est obligatoire");
-    }
     if (identite_.nom.empty() || identite_.prenom.empty()) {
         throw std::invalid_argument(std::format(
-            "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule));
+            "Étudiant {} : le nom et le prénom sont obligatoires", identite_.matricule.texte()));
     }
 }
-
 Etudiant::Etudiant(Identite identite, std::initializer_list<ResultatUE> resultats)
     : Etudiant(std::move(identite))
 {
